@@ -1,0 +1,24 @@
+<script>
+// Quarto's search box and heading links add a few English labels in the browser, and
+// search counts use English digits. This puts them in Nepali.
+(() => {
+  const labels = { Search: "खोज्नुहोस्", Anchor: "यस खण्डको लिङ्क" };
+  const fix = () => {
+    for (const el of document.querySelectorAll("[aria-label], [title]")) {
+      for (const name of ["aria-label", "title"]) {
+        const label = labels[el.getAttribute(name)];
+        if (label) el.setAttribute(name, label);
+      }
+    }
+    for (const el of document.querySelectorAll(".search-result-header, .search-result-more")) {
+      for (const node of el.childNodes) {
+        if (node.nodeType === 3 && /[0-9]/.test(node.data)) {
+          node.data = node.data.replace(/[0-9]/g, (d) => "०१२३४५६७८९"[d]);
+        }
+      }
+    }
+  };
+  new MutationObserver(fix).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("load", fix);
+})();
+</script>

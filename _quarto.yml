@@ -1,0 +1,46 @@
+project:
+  type: website
+  output-dir: _site
+  post-render: scripts/nepali-dates.ts
+  resources:
+    - CNAME
+
+lang: ne
+language: _language.yml
+date-format: "YYYY-MM-DD" # scripts/nepali-dates.ts turns this into विक्रम सम्वत्
+
+website:
+  title: "टीकाराम रेग्मी"
+  site-url: https://tikaramregmi.com.np
+  description: "समसामयिक राजनीति, विकास निर्माण, वैदेशिक रोजगारी र सामाजिक न्यायका विषयमा टीकाराम रेग्मीका लेखहरू।"
+  favicon: images/favicon.svg
+  image: images/profile.jpg
+  open-graph: true
+  twitter-card: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: गृहपृष्ठ
+      - href: blog.qmd
+        text: लेखहरू
+    right:
+      - icon: rss
+        href: blog.xml
+        aria-label: आरएसएस फिड
+  page-footer:
+    left: "© २०८३ टीकाराम रेग्मी"
+
+format:
+  html:
+    theme:
+      light: [flatly, theme.scss]
+      dark: [darkly, theme.scss]
+    css: styles.css
+    include-after-body: nepali-labels.html
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+    html-math-method: katex
+
+execute:
+  freeze: auto

@@ -1,0 +1,7 @@
+/*-- scss:defaults --*/
+// Mukta (Devanagari) everywhere, served from fonts/ instead of Google Fonts.
+$web-font-path: false;
+$font-family-sans-serif: "Mukta", "Noto Sans Devanagari", sans-serif;
+$headings-font-family: $font-family-sans-serif;
+$line-height-base: 1.7;
+$headings-line-height: 1.35;
